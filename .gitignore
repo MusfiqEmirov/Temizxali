@@ -54,3 +54,7 @@ postgres_data_local/
 
 
 
+
+# Cloudflare SSL fayllari (private key git-e dusmesin)
+nginx/ssl/*
+!nginx/ssl/.gitkeep

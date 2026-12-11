@@ -73,7 +73,9 @@ Temizxali/
 ├── docker-compose.yaml      # Docker Compose configuration
 ├── Dockerfile              # Docker image definition
 ├── entrypoint.sh           # Container startup script
-├── nginx.conf              # Nginx configuration
+├── nginx/
+│   ├── nginx.conf          # Nginx configuration
+│   └── ssl/                # Cloudflare Origin SSL (fullchain.pem, privkey.pem - not in git)
 ├── pyproject.toml          # Python project configuration
 ├── uv.lock                 # Package lock file
 ├── README.md               # This file
@@ -354,7 +356,7 @@ docker-compose -f docker-compose.prod.yaml up -d
 
 ### Nginx Configuration
 
-Nginx configuration for production is defined in `nginx.conf` file:
+Nginx configuration for production is defined in `nginx/nginx.conf` file (SSL: Cloudflare Origin Certificate in `nginx/ssl/`):
 - Serving static files
 - Serving media files
 - Proxy to Django/Gunicorn
